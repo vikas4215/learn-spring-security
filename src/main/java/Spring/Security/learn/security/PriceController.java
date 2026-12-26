@@ -23,6 +23,7 @@ public class PriceController {
     @RequestMapping
     public String Home()
     {
+        System.out.print("Server up and running!");
         return  "Welcome to SprignBoot Security Application";
     }
 
@@ -36,6 +37,7 @@ public class PriceController {
     @GetMapping("getprice")
     public  ResponseEntity<Integer> mainpage()
     {
+
         return ResponseEntity.status(HttpStatus.ACCEPTED).body(ss.getPrice());
     }
 }
