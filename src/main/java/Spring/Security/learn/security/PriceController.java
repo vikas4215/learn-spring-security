@@ -15,6 +15,7 @@ public class PriceController {
 
     private final SecureSevice ss;
 
+    //not in use
     public PriceController(SecureSevice ss)
     {
         this.ss = ss;
