@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Price Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            color: #222;
+        }
+
+        header {
+            background: #1f2937;
+            padding: 15px 25px;
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            border: none;
+            padding: 12px 22px;
+            border-radius: 6px;
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        main {
+            max-width: 700px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .price-window {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            min-height: 180px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        #price {
+            margin-top: 30px;
+            font-size: 42px;
+            font-weight: bold;
+            color: #16a34a;
+        }
+
+        #status {
+            color: #666;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <button onclick="goHome()">Home</button>
+    <button onclick="getLatestPrice()">Latest Price</button>
+</header>
+
+<main>
+    <div class="price-window">
+        <h2>Latest Price</h2>
+
+        <div id="price">--</div>
+
+        <div id="status">
+            Click "Latest Price" to get the current price.
+        </div>
+    </div>
+</main>
+
+<script>
+    function goHome() {
+        window.location.href = "http://localhost:8888/";
+    }
+
+    async function getLatestPrice() {
+        const priceElement = document.getElementById("price");
+        const statusElement = document.getElementById("status");
+
+        priceElement.textContent = "Loading...";
+        statusElement.textContent = "Fetching latest price...";
+
+        try {
+            const response = await fetch("http://localhost:8888/getprice");
+
+            if (!response.ok) {
+                throw new Error("HTTP error: " + response.status);
+            }
+
+            const data = await response.text();
+
+            priceElement.textContent = data;
+            statusElement.textContent = "Latest price received.";
+        } catch (error) {
+            priceElement.textContent = "--";
+            statusElement.textContent =
+                "Unable to get price: " + error.message;
+        }
+    }
+</script>
+
+</body>
+</html>
